@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: vaibhavi-ns
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vaibhavi-app
+  namespace: vaibhavi-ns
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vaibhavi-app
+  template:
+    metadata:
+      labels:
+        app: vaibhavi-app
+    spec:
+      containers:
+        - name: vaibhavi-container
+          image: IMAGE_PLACEHOLDER
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vaibhavi-service
+  namespace: vaibhavi-ns
+spec:
+  selector:
+    app: vaibhavi-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: LoadBalancer
